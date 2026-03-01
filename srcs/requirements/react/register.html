@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Register</title>
+	<!-- Tailwind removed; use app stylesheet -->
+	<link rel="stylesheet" href="/src/styles.css">
+</head>
+<body class="page-center">
+	<div class="lang-select" style="position:fixed; top:12px; right:12px; z-index:50">
+		<div id="flag-container">
+			<button data-lang="es" class="flag-btn" title="Español"><img src="https://flagcdn.com/w20/es.png" alt="ES"></button>
+			<button data-lang="en" class="flag-btn" title="English"><img src="https://flagcdn.com/w20/gb.png" alt="EN"></button>
+			<button data-lang="fr" class="flag-btn" title="Français"><img src="https://flagcdn.com/w20/fr.png" alt="FR"></button>
+		</div>
+		<select id="lang-select" style="display:none">
+			<option value="es">Español</option>
+			<option value="en">English</option>
+			<option value="fr">Français</option>
+		</select>
+	</div>
+	<div class="card form-card">
+		<h2 class="page-title" data-i18n="titleForm">Registro</h2>
+		<form id="register-form">
+			<div>
+				<label for="username" data-i18n="labelUsername">Usuario</label>
+				<input id="username" name="username" type="text" required>
+			</div>
+			<div>
+				<label for="email" data-i18n="labelEmail">Email</label>
+				<input id="email" name="email" type="email" required>
+			</div>
+			<div>
+				<label for="password" data-i18n="labelPassword">Contraseña</label>
+				<input id="password" name="password" type="password" required>
+			</div>
+			<div>
+				<label for="confirm-password" data-i18n="labelConfirmPassword">Repite la contraseña</label>
+				<input id="confirm-password" name="confirm-password" type="password" required>
+			</div>
+			<div style="margin-top:12px">
+				<button type="submit" class="btn-primary" data-i18n="btnRegister">Registrarse</button>
+			</div>
+		</form>
+		<div id="register-message" class="muted" style="margin-top:10px; color:#ff8a8a"></div>
+		<p class="muted" style="margin-top:12px" data-i18n="haveAccount">¿Ya tienes cuenta? <a href="login.html" data-i18n="linkLogin">Inicia sesión aquí</a></p>
+	</div>
+
+<script>
+// Page-specific translations for register.html
+window.I18N = {
+  es: {
+    title: 'Registro',
+    titleForm: 'Registro',
+    labelUsername: 'Usuario',
+    labelEmail: 'Email',
+    labelPassword: 'Contraseña',
+    labelConfirmPassword: 'Repite la contraseña',
+    btnRegister: 'Registrarse',
+    haveAccount: '¿Ya tienes cuenta?',
+    linkLogin: 'Inicia sesión aquí',
+    registerSuccess: 'Registro exitoso. Ahora puedes iniciar sesión.',
+    registerError: 'Error al registrar usuario',
+    passwordMismatch: 'Las contraseñas no coinciden',
+    serverError: 'Error de conexión con el servidor'
+  },
+  en: {
+    title: 'Register',
+    titleForm: 'Register',
+    labelUsername: 'Username',
+    labelEmail: 'Email',
+    labelPassword: 'Password',
+    labelConfirmPassword: 'Repeat password',
+    btnRegister: 'Register',
+    haveAccount: 'Already have an account?',
+    linkLogin: 'Log in here',
+    registerSuccess: 'Registration successful. You can now log in.',
+    registerError: 'Error registering user',
+    passwordMismatch: "Passwords don't match",
+    serverError: 'Server connection error'
+  },
+  fr: {
+    title: 'Inscription',
+    titleForm: 'Inscription',
+    labelUsername: "Nom d'utilisateur",
+    labelEmail: 'Email',
+    labelPassword: 'Mot de passe',
+    labelConfirmPassword: 'Répétez le mot de passe',
+    btnRegister: 'S\'inscrire',
+    haveAccount: "Vous avez déjà un compte?",
+    linkLogin: 'Connectez-vous ici',
+    registerSuccess: 'Inscription réussie. Vous pouvez maintenant vous connecter.',
+    registerError: "Erreur lors de l'inscription",
+    passwordMismatch: 'Les mots de passe ne correspondent pas',
+    serverError: 'Erreur de connexion au serveur'
+  }
+};
+</script>
+<script>
+// Test backend endpoint (local) for the registration test
+window.TEST_REGISTER_ENDPOINT = '/api/register';
+</script>
+<script src="js/multipleLanguages.js"></script>
+</body>
+</html>

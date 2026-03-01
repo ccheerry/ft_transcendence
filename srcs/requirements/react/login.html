@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Login</title>
+	<!-- Tailwind removed; use app stylesheet -->
+	<link rel="stylesheet" href="/src/styles.css">
+</head>
+
+<body class="page-center">
+	<!-- Fixed top-right language flags -->
+	<div class="lang-select" style="position:fixed; top:12px; right:12px; z-index:50">
+		<div id="flag-container">
+			<button data-lang="es" class="flag-btn" title="Español"><img src="https://flagcdn.com/w20/es.png" alt="ES"></button>
+			<button data-lang="en" class="flag-btn" title="English"><img src="https://flagcdn.com/w20/gb.png" alt="EN"></button>
+			<button data-lang="fr" class="flag-btn" title="Français"><img src="https://flagcdn.com/w20/fr.png" alt="FR"></button>
+		</div>
+		<select id="lang-select" style="display:none">
+			<option value="es">Español</option>
+			<option value="en">English</option>
+			<option value="fr">Français</option>
+		</select>
+	</div>
+	<div class="card form-card">
+		<h2 class="page-title" data-i18n="titleForm">Iniciar Sesión</h2>
+		<form id="login-form">
+			<div>
+				<label for="username" data-i18n="labelUsername">Usuario</label>
+				<input id="username" name="username" type="text" required>
+			</div>
+			<div>
+				<label for="password" data-i18n="labelPassword">Contraseña</label>
+				<input id="password" name="password" type="password" required>
+			</div>
+			<div style="margin-top:12px">
+				<button type="submit" class="btn-primary" data-i18n="btnLogin">Entrar</button>
+			</div>
+		</form>
+		<div id="login-message" class="muted" style="margin-top:10px; color:#ff8a8a"></div>
+		<p class="muted" style="margin-top:12px" data-i18n="noAccount">¿No tienes cuenta? <a href="register.html" data-i18n="linkRegister">Regístrate aquí</a></p>
+	</div>
+
+<script>
+// Page-specific translations for login.html
+window.I18N = {
+	es: {
+		title: 'Iniciar Sesión',
+		titleForm: 'Iniciar Sesión',
+		labelUsername: 'Usuario',
+		labelPassword: 'Contraseña',
+		btnLogin: 'Entrar',
+		noAccount: '¿No tienes cuenta?',
+		linkRegister: 'Pincha aquí para registrarte',
+		loginSuccess: 'Login correcto',
+		loginError: 'Usuario o contraseña incorrectos',
+		serverError: 'Error de conexión con el servidor'
+	},
+	en: {
+		title: 'Sign In',
+		titleForm: 'Sign In',
+		labelUsername: 'Username',
+		labelPassword: 'Password',
+		btnLogin: 'Log in',
+		noAccount: "Don't have an account?",
+		linkRegister: 'Click here to register',
+		loginSuccess: 'Login successful',
+		loginError: 'Wrong username or password',
+		serverError: 'Server connection error'
+	},
+	fr: {
+		title: 'Se connecter',
+		titleForm: 'Se connecter',
+		labelUsername: "Nom d'utilisateur",
+		labelPassword: 'Mot de passe',
+		btnLogin: "S'identifier",
+		noAccount: "Vous n'avez pas de compte?",
+		linkRegister: "Cliquez ici pour vous inscrire",
+		loginSuccess: 'Connexion réussie',
+		loginError: "Nom d'utilisateur ou mot de passe incorrect",
+		serverError: 'Erreur de connexion au serveur'
+	}
+};
+</script>
+<script>
+// API endpoint - use relative path so nginx proxies to backend
+window.TEST_LOGIN_ENDPOINT = '/api/login';
+</script>
+<script src="js/multipleLanguages.js"></script>
+</body>
+
+</html>

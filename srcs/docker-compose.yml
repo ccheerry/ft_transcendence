@@ -1,0 +1,96 @@
+services:
+
+  waf:
+    image: 42_waf_img
+    build: requirements/waf
+    container_name: 42_waf
+    ports:
+      - "1443:443"
+    networks:
+      main_network:
+        ipv4_address: "10.5.0.2"
+
+  proxy:
+    image: 42_proxy_img
+    build: requirements/proxy
+    container_name: 42_proxy
+    networks:
+      main_network:
+        ipv4_address: "10.5.0.3"
+
+  react:
+    image: 42_react_img
+    build: requirements/react
+    container_name: 42_react
+    networks:
+      main_network:
+        ipv4_address: "10.5.0.4"
+
+  app:
+    image: 42_app_img
+    build: requirements/app
+    container_name: 42_app
+    depends_on:
+      - vault
+    env_file:
+      - .env
+    volumes:
+      - ./secrets:/secrets
+    networks:
+      main_network:
+        ipv4_address: "10.5.0.5"
+
+  database:
+    image: mariadb:latest
+    container_name: 42_database
+    env_file:
+      - db.env
+    volumes:
+      - mariadb_vol:/var/lib/mysql
+      - ./requirements/database:/docker-entrypoint-initdb.d:ro
+    networks:
+      main_network:
+        ipv4_address: "10.5.0.6"
+
+  vault:
+    image: 42_vault_img
+    build: requirements/vault
+    container_name: 42_vault
+    cap_add:
+      - IPC_LOCK
+    env_file:
+      - .env
+    volumes:
+      - vault_vol:/vault
+      - ./secrets:/secrets
+    networks:
+      main_network:
+        ipv4_address: "10.5.0.7"
+#ADMINER
+# contenedor para poder visualizar el contenido de la bbdd 
+# en http://localhost:8080/ con las credenciales correspondientes
+  adminer:
+    image: adminer:latest
+    container_name: 42_adminer
+    restart: always
+    ports:
+      - "8080:8080"
+    networks:
+      main_network:
+        ipv4_address: "10.5.0.8"
+    environment:
+      ADMINER_DEFAULT_SERVER: database
+
+volumes:
+  mariadb_vol:
+    driver: local
+  vault_vol:
+    driver: local
+
+networks:
+  main_network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: "10.5.0.0/24"
+          gateway: "10.5.0.1"

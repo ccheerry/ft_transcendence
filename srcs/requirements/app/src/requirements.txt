@@ -1,0 +1,20 @@
+# Backend Python - Dependencias mínimas para Transcendence
+fastapi>=0.104.1
+uvicorn>=0.24.0
+python-dotenv>=1.0.0
+pydantic>=2.5.0
+requests>=2.31.0
+pyjwt>=2.8.0
+bcrypt>=4.1.0
+python-multipart>=0.0.6
+sqlalchemy>=2.0.0
+psycopg2-binary>=2.9.9
+mysql-connector-python>=9.0.0
+authlib>=1.2.0
+itsdangerous>=2.1.0
+httpx>=0.25.0
+starlette>=0.27.0
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+smolagents[openai]>=1.0.0
+web3>=6.0.0

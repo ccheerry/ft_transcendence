@@ -1,0 +1,17 @@
+{
+  "storage": {
+    "file": {
+      "path": "/vault"
+    }
+  },
+  "listener": {
+    "tcp": {
+      "address": "0.0.0.0:8200",
+      "tls_disable": false,
+      "tls_cert_file": "/etc/ssl/vault.crt",
+      "tls_key_file": "/etc/ssl/vault.key"
+    }
+  },
+  "ui": false,
+  "disable_mlock": true
+}

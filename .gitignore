@@ -1,0 +1,8 @@
+.vscode/
+node_modules/
+**/node_modules/
+secrets/
+srcs/.env
+srcs/db.env
+**/client_secret_*.json
+**/__pycache__/
